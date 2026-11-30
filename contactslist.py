@@ -20,7 +20,7 @@ class contactslist:
 #hash map search
     def search_by_phone(self, phone: str):
         return self.phone_no.get(phone)
-#will return a new list sorted by name
+#will return a new list sorted by name (insertion ssort)
     def insertion_sort_by_name(self) -> list: 
         sorted_list = self.contacts.copy()
         for i in range(1, len(sorted_list)):
@@ -31,3 +31,34 @@ class contactslist:
                 j -= 1
             sorted_list[j + 1] = current
         return sorted_list
+#also returns list sorted by name (merge sort)
+    def merge_sort_by_name(self) -> list:
+        return self._merge_sort(self.contacts)
+
+    def _merge_sort(self, items: list) -> list: 
+#in the case of 0 or 1 items already being sorted
+        if len(items) <= 1:
+            return items
+#split list in half and sort each half
+        middle = len(items) // 2
+        left = self._merge_sort(items[:middle])
+        right = self._merge_sort(items[middle:])
+#merge sorted halves
+        return self._merge(left, right)
+    def _merge(self, left: list, right: list) -> list:
+        merged = []
+        i = 0
+        j = 0
+#take smaller front item from whichever list contains it
+        while i < len(left) and j < len(right):
+            if left[i].name.lower() <= right[j].name.lower():
+                merged.append(left[i])
+                i += 1 
+            else: 
+                merged.append(right[j])
+                j += 1
+#when one list runs out, add the leftovers from the otehr
+        merged.extend(left[i:])
+        merged.extend(right[j:])
+        return merged 
+    
