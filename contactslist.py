@@ -1,4 +1,4 @@
-from contact import contact
+from contact import Contact
 #making contacts list and search functions
 
 class contactslist:
@@ -8,9 +8,9 @@ class contactslist:
         self.phone_no = {}
 
     def add_contact(self, name: str, phone: str, email: str, org: str) -> None: 
-        contact = contact(name, phone, email, org)
-        self.contacts.append(contact)
-        self.phone_no[phone] = contact
+        new_contact = Contact(name, phone, email, org)
+        self.contacts.append(new_contact)
+        self.phone_no[phone] = new_contact
 #linear seafrch
     def search_by_name(self, name: str):
         for contact in self.contacts:
