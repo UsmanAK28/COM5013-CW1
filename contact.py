@@ -1,6 +1,6 @@
 # creating ccontact details
 
-class ContactS:
+class Contact:
 
     def __init__(self, name: str, phone: str, email: str, org: str):
         self.name = name

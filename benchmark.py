@@ -4,6 +4,8 @@ import time
 
 from contactslist import contactslist
 
+random.seed(42)
+
 def random_name() -> str:
     return "".join(random.choices(string.ascii_lowercase, k=8))
 
