@@ -33,7 +33,7 @@ if __name__ == "__main__":
 
 #binary search integration
         sorted_contacts = contacts.merge_sort_by_name()
-        target = sorted_contacts[-1].name   
+        target = "not a name" 
 
         start = time.perf_counter()
         for _ in range(100):
