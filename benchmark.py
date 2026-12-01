@@ -30,3 +30,19 @@ if __name__ == "__main__":
         merge_time = time.perf_counter() - start
 
         print(f"{size:>6} contacts | insertion: {insertion_time:.4f}s | merge: {merge_time:.4f}s")
+
+#binary search integration
+        sorted_contacts = contacts.merge_sort_by_name()
+        target = sorted_contacts[-1].name   
+
+        start = time.perf_counter()
+        for _ in range(100):
+            contacts.search_by_name(target)
+        linear_time = time.perf_counter() - start
+
+        start = time.perf_counter()
+        for _ in range(100):
+            contacts.binary_search_by_name(sorted_contacts, target)
+        binary_time = time.perf_counter() - start
+
+        print(f"{size:>6} contacts | linear x100: {linear_time:.4f}s | binary x100: {binary_time:.4f}s")
