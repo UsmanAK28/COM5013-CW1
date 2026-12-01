@@ -61,4 +61,29 @@ class contactslist:
         merged.extend(left[i:])
         merged.extend(right[j:])
         return merged 
-    
+#binary search (using list that is already sorted by name)    
+    def binary_search_by_name(self, sorted_list: list, name: str):
+        low = 0 
+        high = len(sorted_list) - 1
+        target = name.lower()
+
+        while low <= high:
+            middle = (low + high) // 2
+            middle_name = sorted_list[middle].name.lower()
+
+            if middle_name == target:
+                return sorted_list[middle]
+            elif middle_name < target:
+                low = middle + 1 
+            else:
+                high = middle - 1
+        return None
+
+book = contactslist()
+book.add_contact("Usman", "07111", "test@example.com", "Org")
+book.add_contact("Alex", "07222", "test@example.com", "Org")
+book.add_contact("Toby", "07333", "test@example.com", "Org")
+
+sorted_contacts = book.merge_sort_by_name()
+print(book.binary_search_by_name(sorted_contacts, "Toby"))   # finds toby
+print(book.binary_search_by_name(sorted_contacts, "Usman"))   
