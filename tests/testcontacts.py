@@ -170,3 +170,26 @@ def test_phone_number_larger_than_64_bits():
     book = contactslist()
     book.add_contact("Huge", huge, "h@example.com", "Org")
     assert book.search_by_phone(huge).name == "Huge"
+
+
+# 1,000,000 contacts
+
+def test_one_million_contacts():
+    book = contactslist()
+    for i in range(1_000_000):
+        book.add_contact(f"name{i}", str(i), "test@example.com", "Org")
+
+    assert len(book.contacts) == 1_000_000
+
+    # hash table lookup still works at this size
+    assert book.search_by_phone("999999").name == "name999999"
+    assert book.search_by_phone("1000000") is None
+
+    # merge sort handles it and the result is in order
+    sorted_contacts = book.merge_sort_by_name()
+    assert len(sorted_contacts) == 1_000_000
+    for i in range(len(sorted_contacts) - 1):
+        assert sorted_contacts[i].name.lower() <= sorted_contacts[i + 1].name.lower()
+
+    # binary search finds a contact in the sorted list
+    assert book.binary_search_by_name(sorted_contacts, "name500000").phone == "500000"
