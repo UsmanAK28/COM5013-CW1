@@ -1,26 +1,27 @@
 from contact import Contact
+from hashtable import HashTable
 #making contacts list and search functions
 
 class contactslist:
 
     def __init__(self):
         self.contacts = []
-        self.phone_no = {}
+        self.phone_no = HashTable()
 
     def add_contact(self, name: str, phone: str, email: str, org: str) -> None: 
         new_contact = Contact(name, phone, email, org)
         self.contacts.append(new_contact)
-        self.phone_no[phone] = new_contact
-#linear seafrch
+        self.phone_no.put(phone, new_contact)
+#linear search
     def search_by_name(self, name: str):
         for contact in self.contacts:
             if contact.name == name:
                 return contact
         return None
-#hash map search
+#hash table search (own implementation, separate chaining)
     def search_by_phone(self, phone: str):
         return self.phone_no.get(phone)
-#will return a new list sorted by name (insertion ssort)
+#will return a new list sorted by name (insertion sort)
     def insertion_sort_by_name(self) -> list: 
         sorted_list = self.contacts.copy()
         for i in range(1, len(sorted_list)):
@@ -45,6 +46,7 @@ class contactslist:
         right = self._merge_sort(items[middle:])
 #merge sorted halves
         return self._merge(left, right)
+
     def _merge(self, left: list, right: list) -> list:
         merged = []
         i = 0
@@ -57,13 +59,13 @@ class contactslist:
             else: 
                 merged.append(right[j])
                 j += 1
-#when one list runs out, add the leftovers from the otehr
+#when one list runs out, add the leftovers from the other
         merged.extend(left[i:])
         merged.extend(right[j:])
-        return merged 
-#binary search (using list that is already sorted by name)    
+        return merged
+#binary search (needs a list already sorted by name)
     def binary_search_by_name(self, sorted_list: list, name: str):
-        low = 0 
+        low = 0
         high = len(sorted_list) - 1
         target = name.lower()
 
@@ -74,16 +76,14 @@ class contactslist:
             if middle_name == target:
                 return sorted_list[middle]
             elif middle_name < target:
-                low = middle + 1 
+                low = middle + 1
             else:
                 high = middle - 1
         return None
 
 book = contactslist()
 book.add_contact("Usman", "07111", "test@example.com", "Org")
-book.add_contact("Alex", "07222", "test@example.com", "Org")
-book.add_contact("Toby", "07333", "test@example.com", "Org")
+book.add_contact("Donald", "07333", "test@example.com", "Org")
 
-sorted_contacts = book.merge_sort_by_name()
-print(book.binary_search_by_name(sorted_contacts, "Toby"))   # finds toby
-print(book.binary_search_by_name(sorted_contacts, "Usman"))   
+print(book.search_by_phone("07333"))   # Contact('Donald', ...)
+print(book.search_by_phone("00000"))   # None

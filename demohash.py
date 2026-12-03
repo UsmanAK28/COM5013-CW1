@@ -1,15 +1,11 @@
 from hashtable import HashTable
 
-table = HashTable(capacity=2)
-table.put("07111", "Usman")
-table.put("07222", "Alex")
-table.put("07333", "Donald")   # with only 2 buckets, at least two share a bucket
+table = HashTable()
+for i in range(10000):
+    table.put(str(i), f"Contact {i}")
 
-print(table.get("07333"))     # Donald
-print(table.get("00000"))     # None
-print(len(table))             # 3
-print(table.buckets)          # shows the chains
-table.put("07111", "Usman Ali")  # updates, doesn't add
-print(len(table))             # still 3
-print(table.remove("07222"))  # True
-print(len(table))             # 2
+print(len(table))          # 10000
+print(table.capacity)      # 16384
+print(table.get("0"))      # Contact 0
+print(table.get("9999"))   # Contact 9999
+print(table.get("10000"))  # None

@@ -1,8 +1,9 @@
 class HashTable:
 #hash table using separate chaining to resolve collisions
 
-    def __init__(self, capacity: int = 1000):
+    def __init__(self, capacity: int = 8, max_load_factor: float = 0.75):
         self.capacity = capacity
+        self.max_load_factor = max_load_factor
         self.buckets = [[] for _ in range(capacity)]
         self.size = 0
 
@@ -22,6 +23,18 @@ class HashTable:
                 return
         bucket.append((key, value))
         self.size += 1
+#double the buckets if the table is getting too full
+        if self.size / self.capacity > self.max_load_factor:
+            self._resize(self.capacity * 2)
+
+    def _resize(self, new_capacity: int) -> None:
+#doubles the buckets and re-inserts every entry (keys must be re-hashed)
+        old_buckets = self.buckets
+        self.capacity = new_capacity
+        self.buckets = [[] for _ in range(new_capacity)]
+        for bucket in old_buckets:
+            for key, value in bucket:
+                self.buckets[self._hash(key)].append((key, value))
 
     def get(self, key: str):
 #returns value for key, or None if not there
