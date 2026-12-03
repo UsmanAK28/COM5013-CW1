@@ -1,9 +1,9 @@
-============================================================================
+
 COM5013 CW1 - Usman Kayani
 Contact Book Algorithm Application
-============================================================================
+
 This is an application to demonstrate algorithms for searching, sorting etc.
-============================================================================
+
 Files:
 - `contact.py`: the `Contact` class
 - `contactslist.py`: the `contactslist` class (storage, searches and sorts)
@@ -12,13 +12,13 @@ Files:
 - `benchmark.py`: times insertion sort vs merge sort and linear vs binary search
 - `benchmark_hash.py`: checks hash table lookup time as the table grows
 - `tests/testcontacts.py`: pytest tests
-============================================================================
+
 HOW TO RUN:
 pip install -r requirements.txt
 python -m pytest tests/testcontacts.py
-============================================================================
+
 Run Benchmarks in:
 python benchmark.py
 python benchmark_hash.py
-============================================================================
+
 Additional benchmarks tables are available on github wiki
