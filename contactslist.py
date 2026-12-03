@@ -80,10 +80,3 @@ class contactslist:
             else:
                 high = middle - 1
         return None
-
-book = contactslist()
-book.add_contact("Usman", "07111", "test@example.com", "Org")
-book.add_contact("Donald", "07333", "test@example.com", "Org")
-
-print(book.search_by_phone("07333"))   # Contact('Donald', ...)
-print(book.search_by_phone("00000"))   # None
